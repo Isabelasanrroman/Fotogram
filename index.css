@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    background:
+    radial-gradient(circle at top,
+    rgba(255,255,255,0.75),
+    transparent 35%),
+    linear-gradient(
+        135deg,
+        #f8efe7,
+        #f5e8dc,
+        #efdfd2,
+        #f9f4ef
+    );
+    font-family: 'Montserrat', sans-serif;
+    position: relative;
+}
+
+body::before{
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: rgba(255,240,220,0.5);
+    filter: blur(100px);
+    top: -120px;
+    right: -120px;
+    z-index: -2;
+}
+
+body::after{
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: rgba(255,255,255,0.4);
+    filter: blur(90px);
+    bottom: -120px;
+    left: -120px;
+    z-index: -2;
+}
+
+.container{
+    width: 100%;
+    max-width: 780px;
+    background: rgba(255,255,255,0.38);
+    backdrop-filter: blur(16px);
+    border-radius: 35px;
+    border: 1px solid rgba(255,255,255,0.6);
+    padding: 45px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+    0 15px 45px rgba(100,70,40,0.12),
+    inset 0 1px 1px rgba(255,255,255,0.6);
+}
+
+.container::before{
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border-radius: 25px;
+    border: 1px solid rgba(180,140,90,0.22);
+    pointer-events: none;
+}
+
+.container::after{
+    content: "✦";
+    position: absolute;
+    top: 18px;
+    right: 25px;
+    font-size: 28px;
+    color: rgba(180,140,90,0.45);
+}
+
+h1{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 62px;
+    letter-spacing: 6px;
+    color: #6f4c33;
+    margin-bottom: 35px;
+    font-weight: 600;
+    text-shadow:
+    0 2px 12px rgba(255,255,255,0.6),
+    0 2px 15px rgba(0,0,0,0.05);
+}
+
+video{
+    width: 100%;
+    border-radius: 28px;
+    border: 6px solid rgba(255,255,255,0.75);
+    display: block;
+    transform: scaleX(-1);
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.14),
+    0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.45s ease;
+}
+
+video:hover{
+    transform: scaleX(-1) scale(1.01);
+}
+
+.buttons{
+    margin-top: 35px;
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(170px,1fr));
+    gap: 18px;
+}
+
+button{
+    height: 58px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: white;
+    background:
+    linear-gradient(
+        135deg,
+        #d8b788,
+        #f2cf9f,
+        #d4a06c
+    );
+    box-shadow:
+    0 10px 20px rgba(185,141,93,0.32);
+    transition: 0.35s ease;
+}
+
+button::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 120%;
+    height: 100%;
+    background:
+    linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.5),
+        transparent
+    );
+    transition: 0.7s;
+}
+
+button:hover::before{
+    left: 120%;
+}
+
+button:hover{
+    transform: translateY(-4px) scale(1.03);
+    box-shadow:
+    0 18px 30px rgba(185,141,93,0.45);
+}
+
+button:active{
+    transform: scale(0.96);
+}
+
+.photos{
+    margin-top: 55px;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.photos canvas{
+    width: 240px;
+    border-radius: 22px;
+    border: 10px solid white;
+    background: white;
+    box-shadow:
+    0 12px 25px rgba(0,0,0,0.14);
+    transition: 0.45s ease;
+    opacity: 0;
+    animation: surgir 0.8s ease forwards;
+}
+
+
+.photos canvas:nth-child(odd){
+    transform: rotate(-3deg);
+}
+
+.photos canvas:nth-child(even){
+    transform: rotate(2deg);
+}
+
+.photos canvas:hover{
+    transform: scale(1.05) rotate(0deg);
+}
+
+
+@keyframes surgir{
+
+    0%{
+        opacity: 0;
+
+        transform:
+        translateY(60px)
+        scale(0.8)
+        rotate(-8deg);
+    }
+
+    70%{
+        transform:
+        translateY(-10px)
+        scale(1.03)
+        rotate(2deg);
+    }
+
+    100%{
+        opacity: 1;
+
+        transform:
+        translateY(0)
+        scale(1)
+        rotate(-2deg);
+    }
+}
+
+
+
+.flash{
+    position: absolute;
+
+    inset: 0;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,255,255,0.98),
+        rgba(255,255,255,0.85),
+        rgba(255,255,255,0.2),
+        transparent
+    );
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: 50;
+
+    border-radius: 35px;
+
+    mix-blend-mode: screen;
+}
+
+.flash.active{
+    animation: cameraFlash 0.35s ease;
+}
+
+@keyframes cameraFlash{
+
+    0%{
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    20%{
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100%{
+        opacity: 0;
+        transform: scale(1.02);
+    }
+}
